@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAPS PAYMENT</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="icon" href="https://files.catbox.moe/bg90eq.jpg" type="image/png">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: black;
+      font-family: 'Poppins', sans-serif;
+      color: #aaa;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .page {
+      display: none;
+      width: 100%;
+      max-width: 450px;
+      padding: 40px 30px;
+      border-radius: 20px;
+      z-index: 2;
+      background: rgba(170,170,170,.05);
+      border: 1px solid rgba(170,170,170,.2);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 25px rgba(170,170,170,.3);
+      animation: fadeIn .8s ease;
+    }
+
+    .page.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo-container { text-align: center; margin-bottom: 20px; }
+
+    .title {
+      font-size: 32px;
+      color: #bbb;
+      font-weight: 800;
+      text-shadow: 0 0 15px #888;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #ccc;
+      margin-bottom: 30px;
+    }
+
+    .pay-btn {
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      background: linear-gradient(135deg,#aaa,#777);
+      color: white;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: .3s;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .pay-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(170,170,170,.4);
+    }
+
+    .footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: #bbb;
+    }
+
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: rgba(50,50,50,.9);
+      border: 1px solid #bbb;
+      color: white;
+      z-index: 9999;
+      transform: translateX(100vw);
+      transition: .3s;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .notification.show { transform: translateX(0); }
+
+    .qris-img {
+      width: 120px;
+      border-radius: 15px;
+      box-shadow: 0 0 25px rgba(170,170,170,.6);
+      margin-bottom: 20px;
+      opacity: .85;
+    }
+
+    /* 🔊 Sound Icon */
+    #soundToggle {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.2);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 9999;
+      transition: .3s;
+    }
+
+    #soundToggle:hover { transform: scale(1.1); }
+
+    #soundToggle i {
+      font-size: 14px;
+      color: #ccc;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="particles"></div>
+
+  <!-- 🔊 Sound Button -->
+  <div id="soundToggle" onclick="toggleSound()">
+    <i id="soundIcon" class="fas fa-volume-mute"></i>
+  </div>
+
+  <!-- 🔊 Audio -->
+  <audio id="bgSound" loop>
+    <source src="https://files.catbox.moe/ywk4rg.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- PAYMENT -->
+  <div id="paymentPage" class="page active">
+    <div class="logo-container">
+      <div class="title">RAPSOFFICIAL</div>
+      <div class="subtitle">Klik Button untuk salin nomor</div>
+    </div>
+
+    <button class="pay-btn" onclick="copyText('082125537797')">
+      <i class="fas fa-wallet"></i> Dana: 082125537797
+    </button>
+
+    <button class="pay-btn" onclick="copyText('083153125057')">
+      <i class="fas fa-wallet"></i> OVO: 083153125057
+    </button>
+
+    <button class="pay-btn" onclick="showPage('qrisPage')">
+      <i class="fas fa-qrcode"></i> Lihat QRIS
+    </button>
+
+    <div class="footer">© 2025 PAYMENT</div>
+  </div>
+
+  <!-- QRIS -->
+  <div id="qrisPage" class="page">
+    <h2 style="text-align:center;color:#fff;margin-bottom:20px">QRIS Payment</h2>
+
+    <div style="text-align:center">
+      <img src="https://files.catbox.moe/wwyfz6.jpg" class="qris-img">
+      <p style="color:#ccc;font-size:13px">QRIS tersedia, silakan download</p>
+    </div>
+
+    <a href="https://files.catbox.moe/wwyfz6.jpg" download class="pay-btn">
+      <i class="fas fa-download"></i> Download QRIS
+    </a>
+
+    <button class="pay-btn" onclick="showPage('paymentPage')">
+      <i class="fas fa-arrow-left"></i> Kembali
+    </button>
+  </div>
+
+  <!-- NOTIFICATION -->
+  <div id="notification" class="notification">
+    <i class="fas fa-check-circle"></i>
+    <span id="notification-text">Disalin</span>
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const n = document.getElementById("notification");
+        document.getElementById("notification-text").textContent =
+          text + " berhasil disalin!";
+        n.classList.add("show");
+        setTimeout(() => n.classList.remove("show"), 2500);
+      });
+    }
+
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    const bgSound = document.getElementById("bgSound");
+    const soundIcon = document.getElementById("soundIcon");
+    let isPlaying = false;
+
+    function toggleSound() {
+      if (!isPlaying) {
+        bgSound.volume = 0.4;
+        bgSound.play();
+        soundIcon.className = "fas fa-volume-up";
+      } else {
+        bgSound.pause();
+        soundIcon.className = "fas fa-volume-mute";
+      }
+      isPlaying = !isPlaying;
+    }
+  </script>
+
+  <!-- PARTICLES -->
+  <script src="https://cdn.jsdelivr.net/gh/jnicol/particleground/jquery.particleground.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      particleground(document.getElementById("particles"), {
+        dotColor: "#aaa",
+        lineColor: "#888",
+        particleRadius: 3,
+        density: 10000
+      });
+    });
+  </script>
+</body>
+</html>
